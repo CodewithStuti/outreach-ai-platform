@@ -18,7 +18,7 @@ export default function Home() {
 
     try {
       // Send Company Name AND Trigger Signal to Backend
-      const res = await fetch("http://127.0.0.1:8000/analyze", {
+      const res = await fetch("https://uncadenced-bibi-unseismic.ngrok-free.dev/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: company, trigger: trigger }),
@@ -29,7 +29,7 @@ export default function Home() {
 
       const interval = setInterval(async () => {
         try {
-          const statusRes = await fetch(`http://127.0.0.1:8000/status/${taskId}`);
+          const statusRes = await fetch(`https://uncadenced-bibi-unseismic.ngrok-free.dev/status/${taskId}`);
           const statusData = await statusRes.json();
 
           if (statusData.status === "completed") {
